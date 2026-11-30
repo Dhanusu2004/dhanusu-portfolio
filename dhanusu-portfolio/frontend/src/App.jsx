@@ -37,6 +37,16 @@ const projects = [
     imageAlt: 'Minimalist wristwatch photographed as a premium product',
     tags: ['Live project'],
     liveUrl: 'https://product-store-8et2.onrender.com/',
+    liveLinkLabel: 'View live store',
+  },
+  {
+    name: 'Car Showroom Management',
+    description: 'A live automotive showroom website featuring vehicle services, repair offerings, and customer information.',
+    image: 'photo-1492144534655-ae79c964c9d7',
+    imageAlt: 'Modern car featured in an automotive showroom project',
+    tags: ['Automotive', 'Live website'],
+    liveUrl: 'https://car-show-room-sricars.netlify.app/',
+    liveLinkLabel: 'Visit showroom',
   },
   {
     name: 'Blueshell E-Commerce',
@@ -385,7 +395,7 @@ function App() {
       <section className="sec" id="projects">
         <h2>My creative <span>projects</span></h2>
         <div className="projects">
-          {projects.map(({ name, description, image, imageAlt, tags, liveUrl }) => (
+          {projects.map(({ name, description, image, imageAlt, tags, liveUrl, liveLinkLabel }) => (
             <article className="card proj" key={name}>
               <div className="thumb">
                 <img
@@ -399,7 +409,7 @@ function App() {
                 <div className="tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 {liveUrl && (
                   <a className="btn p project-link" href={liveUrl} target="_blank" rel="noopener noreferrer">
-                    View live store
+                    {liveLinkLabel || 'View live project'}
                   </a>
                 )}
               </div>
