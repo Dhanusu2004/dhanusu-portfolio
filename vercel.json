@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "cd dhanusu-portfolio/frontend && npm ci",
+  "buildCommand": "cd dhanusu-portfolio/frontend && npm run build",
+  "outputDirectory": "dhanusu-portfolio/frontend/dist"
+}
