@@ -1,12 +1,17 @@
-# Dhanusu E – 3D Portfolio
+# Dhanusu E – React Portfolio
 
-- frontend/index.html : the portfolio page (open it in a browser, or host it on Vercel or Netlify)
-- backend/ : Node.js mail API that emails contact form messages to dhanusu13052004@gmail.com
+This repository contains the standalone React frontend, built with Vite. Contact form submissions go to the configured Formspree endpoint; if the request fails, the visitor's email app opens as a fallback.
 
-## Quick start
-1. cd backend, copy .env.example to .env and fill in your Gmail app password
-2. npm install, then npm start
-3. In frontend/index.html set `var API = 'http://localhost:5000/api/contact';` to test locally
-4. Deploy the backend (Render or Railway), then set API to the deployed address and host the frontend
+## Run locally
 
-See backend/README.md for details. Never commit your .env file.
+```powershell
+cd .\frontend
+npm install
+npm run dev
+```
+
+Open the local URL shown in the terminal.
+
+## Production
+
+Run `npm run build` from `frontend/` and deploy the generated `frontend/dist/` folder to a static host such as Vercel or Netlify.
