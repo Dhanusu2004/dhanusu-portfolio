@@ -31,6 +31,14 @@ const skills = [
 
 const projects = [
   {
+    name: 'Product Store',
+    description: 'A live product store web app. Visit the deployed site to explore the experience.',
+    image: 'photo-1523275335684-37898b6baf30',
+    imageAlt: 'Minimalist wristwatch photographed as a premium product',
+    tags: ['Live project'],
+    liveUrl: 'https://product-store-8et2.onrender.com/',
+  },
+  {
     name: 'Blueshell E-Commerce',
     description: 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.',
     image: 'photo-1441986300917-64674bd600d8',
@@ -377,7 +385,7 @@ function App() {
       <section className="sec" id="projects">
         <h2>My creative <span>projects</span></h2>
         <div className="projects">
-          {projects.map(({ name, description, image, imageAlt, tags }) => (
+          {projects.map(({ name, description, image, imageAlt, tags, liveUrl }) => (
             <article className="card proj" key={name}>
               <div className="thumb">
                 <img
@@ -389,6 +397,11 @@ function App() {
               <div className="bd">
                 <h3>{name}</h3><p>{description}</p>
                 <div className="tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                {liveUrl && (
+                  <a className="btn p project-link" href={liveUrl} target="_blank" rel="noopener noreferrer">
+                    View live store
+                  </a>
+                )}
               </div>
             </article>
           ))}
@@ -423,7 +436,7 @@ function App() {
           </form>
         </div>
       </section>
-      <footer><span>© 2026 Dhanusu E</span><span>Puducherry, India</span></footer>
+      <footer><span>© 2026 Dhanusu E</span><span>Cuddalore, India</span></footer>
     </div>
   );
 }
