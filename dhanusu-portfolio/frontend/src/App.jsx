@@ -13,18 +13,51 @@ const experience = [
 ];
 
 const skills = [
-  ['Re', 'React.js', 'Frontend'], ['JS', 'JavaScript', 'ES6+'], ['Tw', 'Tailwind CSS', 'Styling'],
-  ['H5', 'HTML5 & CSS3', 'Frontend'], ['No', 'Node.js', 'Backend'], ['Ex', 'Express.js', 'REST APIs'],
-  ['Mo', 'MongoDB', 'Mongoose'], ['JW', 'JWT', 'Authentication'], ['Py', 'Python', 'Language'],
-  ['SQ', 'SQL', 'Database'], ['Gt', 'Git & GitHub', 'Version control'], ['Fi', 'Figma', 'UI/UX design'],
-  ['Po', 'Postman', 'API testing'], ['VS', 'VS Code', 'Editor'],
+  ['Re', 'React.js', 'Frontend', 'react', '61DAFB'],
+  ['JS', 'JavaScript', 'ES6+', 'javascript', 'F7DF1E'],
+  ['Tw', 'Tailwind CSS', 'Styling', 'tailwindcss', '06B6D4'],
+  ['H5', 'HTML5 & CSS3', 'Frontend', 'html5', 'E34F26'],
+  ['No', 'Node.js', 'Backend', 'nodedotjs', '5FA04E'],
+  ['Ex', 'Express.js', 'REST APIs', 'express', 'FFFFFF'],
+  ['Mo', 'MongoDB', 'Mongoose', 'mongodb', '47A248'],
+  ['JW', 'JWT', 'Authentication', 'jsonwebtokens', '000000'],
+  ['Py', 'Python', 'Language', 'python', '3776AB'],
+  ['SQ', 'SQL', 'Database', 'mysql', '4479A1'],
+  ['Gt', 'Git & GitHub', 'Version control', 'github', '181717'],
+  ['Fi', 'Figma', 'UI/UX design', 'figma', 'F24E1E'],
+  ['Po', 'Postman', 'API testing', 'postman', 'FF6C37'],
+  ['VS', 'VS Code', 'Editor', 'visualstudiocode', '007ACC'],
 ];
 
 const projects = [
-  ['BS', 'Blueshell E-Commerce', 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.', ['React', 'Node', 'MongoDB', 'JWT']],
-  ['HA', 'Hospital Appointment Booking', 'Front-end app for booking appointments online, with form handling and validation of appointment details.', ['HTML', 'CSS', 'JavaScript']],
-  ['TM', 'Tourism Management', 'Web app to manage tourism details, listings and bookings, with structured data storage.', ['Web app', 'Bookings']],
-  ['LD', 'Lung Disease Prediction', 'Predicts lung disease from user input and medical data, and shows the result in a simple interface.', ['Python', 'Prediction']],
+  {
+    name: 'Blueshell E-Commerce',
+    description: 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.',
+    image: 'photo-1441986300917-64674bd600d8',
+    imageAlt: 'Clothing store interior with neatly arranged apparel',
+    tags: ['React', 'Node', 'MongoDB', 'JWT'],
+  },
+  {
+    name: 'Hospital Appointment Booking',
+    description: 'Front-end app for booking appointments online, with form handling and validation of appointment details.',
+    image: 'photo-1576091160399-112ba8d25d1d',
+    imageAlt: 'Healthcare professional reviewing a digital medical record',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+  },
+  {
+    name: 'Tourism Management',
+    description: 'Web app to manage tourism details, listings and bookings, with structured data storage.',
+    image: 'photo-1500530855697-b586d89ba3ee',
+    imageAlt: 'Mountain landscape overlooking a scenic travel destination',
+    tags: ['Web app', 'Bookings'],
+  },
+  {
+    name: 'Lung Disease Prediction',
+    description: 'Predicts lung disease from user input and medical data, and shows the result in a simple interface.',
+    image: 'photo-1505751172876-fa1923c5c528',
+    imageAlt: 'Medical professional holding a model of human lungs',
+    tags: ['Python', 'Prediction'],
+  },
 ];
 
 function PortfolioScene({ stageRef }) {
@@ -106,8 +139,9 @@ function PortfolioScene({ stageRef }) {
       particles.material.color.set(color('--accent'));
       ringMaterials.forEach((material) => material.color.set(color('--accent2')));
     };
-    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const themeObserver = new MutationObserver(repaint);
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const clock = new THREE.Clock();
     let rotationY = 0;
     let rotationX = 0.2;
@@ -127,11 +161,10 @@ function PortfolioScene({ stageRef }) {
     resize();
     renderFrame();
     window.addEventListener('resize', resize);
-    colorScheme.addEventListener?.('change', repaint);
     return () => {
       window.cancelAnimationFrame(frameId);
       window.removeEventListener('resize', resize);
-      colorScheme.removeEventListener?.('change', repaint);
+      themeObserver.disconnect();
       scene.traverse((object) => {
         if (object.geometry) object.geometry.dispose();
         if (object.material) {
@@ -149,8 +182,21 @@ function PortfolioScene({ stageRef }) {
 function App() {
   const stageRef = useRef(null);
   const tiltRef = useRef(null);
+  const [theme, setTheme] = useState(() => (
+    window.localStorage.getItem('portfolio-theme')
+    || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+  ));
   const [formStatus, setFormStatus] = useState('');
   const [sending, setSending] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('portfolio-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#080519' : '#f3f0ff',
+    );
+  }, [theme]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -222,6 +268,19 @@ function App() {
           <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
         </div>
         <div className="navr">
+          <button
+            className="btn theme-toggle"
+            type="button"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {theme === 'dark'
+                ? <path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                : <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z" />}
+            </svg>
+          </button>
           <a className="btn dl" href={resume} download="Dhanusu_E_Resume.pdf">Save resume</a>
           <a className="btn p" href="#contact">Hire me</a>
         </div>
@@ -240,9 +299,15 @@ function App() {
             <a className="btn dlfb" href={`mailto:${emailAddress}?subject=Resume%20request`}>Request my resume</a>
           </div>
           <div className="row soc">
-            <a className="btn" href="https://github.com/Dhanusu2004" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-            <a className="btn" href="https://www.linkedin.com/in/dhanusu-e-9a04023a3" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-            <a className="btn" href={`mailto:${emailAddress}`} aria-label="Email">Email</a>
+            <a className="btn" href="https://github.com/Dhanusu2004" target="_blank" rel="noopener noreferrer">
+              <img className="github-icon" src="https://cdn.simpleicons.org/github/181717" alt="" />GitHub
+            </a>
+            <a className="btn" href="https://www.linkedin.com/in/dhanusu-e-9a04023a3" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/linkedin/linkedin-original.svg" alt="" />LinkedIn
+            </a>
+            <a className="btn" href={`mailto:${emailAddress}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>Email
+            </a>
           </div>
         </div>
         <div className="stage" id="stage" ref={stageRef}>
@@ -287,9 +352,23 @@ function App() {
       <section className="sec" id="skills">
         <h2>Skills &amp; <span>technologies</span></h2>
         <div className="skills">
-          {skills.map(([initials, name, category]) => (
+          {skills.map(([initials, name, category, logo, color]) => (
             <div className="card sk" key={name}>
-              <div className="ic">{initials}</div><b>{name}</b><span>{category}</span>
+              <div className="skill-logo">
+                <img
+                  src={logo === 'visualstudiocode'
+                    ? 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/vscode/vscode-original.svg'
+                    : `https://cdn.simpleicons.org/${logo}/${color}`}
+                  alt=""
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.style.display = 'none';
+                    event.currentTarget.parentElement.classList.add('logo-fallback');
+                  }}
+                />
+                <span aria-hidden="true">{initials}</span>
+              </div>
+              <b>{name}</b><span>{category}</span>
             </div>
           ))}
         </div>
@@ -298,9 +377,15 @@ function App() {
       <section className="sec" id="projects">
         <h2>My creative <span>projects</span></h2>
         <div className="projects">
-          {projects.map(([initials, name, description, tags]) => (
+          {projects.map(({ name, description, image, imageAlt, tags }) => (
             <article className="card proj" key={name}>
-              <div className="thumb">{initials}</div>
+              <div className="thumb">
+                <img
+                  src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=960&q=80`}
+                  alt={imageAlt}
+                  loading="lazy"
+                />
+              </div>
               <div className="bd">
                 <h3>{name}</h3><p>{description}</p>
                 <div className="tags">{tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
@@ -316,6 +401,17 @@ function App() {
             <h2>Let’s build something together</h2>
             <p>I’m open to Software Developer and Full Stack Developer roles. Send a message and I’ll reply by email.</p>
             <p className="contact-details">{emailAddress}<br />+91 63693 18281</p>
+            <div className="row contact-socials">
+              <a className="btn" href="https://www.linkedin.com/in/dhanusu-e-9a04023a3" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/icons/linkedin/linkedin-original.svg" alt="" />LinkedIn
+              </a>
+              <a className="btn" href="https://github.com/Dhanusu2004" target="_blank" rel="noopener noreferrer">
+                <img className="github-icon" src="https://cdn.simpleicons.org/github/181717" alt="" />GitHub
+              </a>
+              <a className="btn" href={`mailto:${emailAddress}`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>Email
+              </a>
+            </div>
           </div>
           <form onSubmit={handleContactSubmit}>
             <input name="name" placeholder="Your name" aria-label="Your name" required />
