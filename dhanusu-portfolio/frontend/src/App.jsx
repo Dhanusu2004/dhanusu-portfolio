@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import portrait from '../assets/portrait.jpg';
 import resume from '../assets/Dhanusu_E_Resume.pdf';
+import wallPaintingMachine from '../assets/7hills-wall-painting-machine.png';
 
 const contactApi = import.meta.env.VITE_CONTACT_API || 'https://formspree.io/f/xoedojeq';
 const emailAddress = 'dhanusu13052004@gmail.com';
@@ -30,6 +31,15 @@ const skills = [
 ];
 
 const projects = [
+  {
+    name: '7Hills Digital Wall Painting Machine',
+    description: 'A digital wall painting machine project for 7Hills. Explore the live project.',
+    image: wallPaintingMachine,
+    imageAlt: '7Hills digital wall painting machine painting a peacock mural',
+    tags: ['7Hills', 'Live project'],
+    liveUrl: 'https://digital-wall-painting-machine.onrender.com',
+    liveLinkLabel: 'View live project',
+  },
   {
     name: 'Product Store',
     description: 'A live product store web app. Visit the deployed site to explore the experience.',
@@ -399,7 +409,9 @@ function App() {
             <article className="card proj" key={name}>
               <div className="thumb">
                 <img
-                  src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=960&q=80`}
+                  src={image.startsWith('photo-')
+                    ? `https://images.unsplash.com/${image}?auto=format&fit=crop&w=960&q=80`
+                    : image}
                   alt={imageAlt}
                   loading="lazy"
                 />
