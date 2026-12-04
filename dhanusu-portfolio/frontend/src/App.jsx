@@ -64,6 +64,8 @@ const projects = [
     image: 'photo-1441986300917-64674bd600d8',
     imageAlt: 'Clothing store interior with neatly arranged apparel',
     tags: ['React', 'Node', 'MongoDB', 'JWT'],
+    liveUrl: 'https://blueshell.onrender.com',
+    liveLinkLabel: 'View live project',
   },
   {
     name: 'Hospital Appointment Booking',
