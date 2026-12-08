@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import portrait from '../assets/portrait.jpg';
 import resume from '../assets/Dhanusu_E_Resume.pdf';
 import wallPaintingMachine from '../assets/7hills-wall-painting-machine.png';
+import sarithaTourism from '../assets/saritha-tourism.png';
+import blueshellEcommerce from '../assets/blueshell-ecommerce.png';
+import carShowroom from '../assets/car-showroom.png';
 
 const contactApi = import.meta.env.VITE_CONTACT_API || 'https://formspree.io/f/xoedojeq';
 const emailAddress = 'dhanusu13052004@gmail.com';
@@ -52,8 +55,8 @@ const projects = [
   {
     name: 'Car Showroom Management',
     description: 'A live automotive showroom website featuring vehicle services, repair offerings, and customer information.',
-    image: 'photo-1492144534655-ae79c964c9d7',
-    imageAlt: 'Modern car featured in an automotive showroom project',
+    image: carShowroom,
+    imageAlt: 'Luxury car showroom with premium vehicles',
     tags: ['Automotive', 'Live website'],
     liveUrl: 'https://car-show-room-sricars.netlify.app/',
     liveLinkLabel: 'Visit showroom',
@@ -61,8 +64,8 @@ const projects = [
   {
     name: 'Blueshell E-Commerce',
     description: 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.',
-    image: 'photo-1441986300917-64674bd600d8',
-    imageAlt: 'Clothing store interior with neatly arranged apparel',
+    image: blueshellEcommerce,
+    imageAlt: 'BlueShell online shopping showcase with laptop and shopping cart',
     tags: ['React', 'Node', 'MongoDB', 'JWT'],
     liveUrl: 'https://blueshell.onrender.com',
     liveLinkLabel: 'View live project',
@@ -75,11 +78,13 @@ const projects = [
     tags: ['HTML', 'CSS', 'JavaScript'],
   },
   {
-    name: 'Tourism Management',
-    description: 'Web app to manage tourism details, listings and bookings, with structured data storage.',
-    image: 'photo-1500530855697-b586d89ba3ee',
-    imageAlt: 'Mountain landscape overlooking a scenic travel destination',
-    tags: ['Web app', 'Bookings'],
+    name: 'Saritha Tourism Management',
+    description: 'A tourism management website for flight, hotel, holiday package and travel guide bookings.',
+    image: sarithaTourism,
+    imageAlt: 'Explore the World with Saritha Tourism Management travel homepage',
+    tags: ['Tourism', 'Bookings', 'Live project'],
+    liveUrl: 'https://saritha-tourism.onrender.com',
+    liveLinkLabel: 'View live project',
   },
   {
     name: 'Lung Disease Prediction',
