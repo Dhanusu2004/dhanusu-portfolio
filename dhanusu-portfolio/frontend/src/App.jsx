@@ -12,6 +12,7 @@ const contactApi = import.meta.env.VITE_CONTACT_API || 'https://formspree.io/f/x
 const emailAddress = 'dhanusu13052004@gmail.com';
 
 const experience = [
+  ['AI', 'AI-Powered Full Stack Developer', 'Wrench Wise Edutech Private Limited', 'Building full-stack applications with AI-powered features.'],
   ['MN', 'MERN Full Stack Intern', 'Valvanet Technologies', 'Built full stack features, designed MongoDB schemas and implemented CRUD.'],
   ['PY', 'Python Intern', 'Tidal Neo | HTGE-Technology', 'Completed Python development tasks that built core problem solving.'],
   ['UX', 'UI/UX Design Intern', 'HighKon Medias', 'Designed layouts, wireframes and prototypes in Figma.'],
@@ -37,6 +38,24 @@ const skills = [
 
 const projects = [
   {
+    name: 'Blueshell E-Commerce',
+    description: 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.',
+    image: blueshellEcommerce,
+    imageAlt: 'BlueShell online shopping showcase with laptop and shopping cart',
+    tags: ['React', 'Node', 'MongoDB', 'JWT'],
+    liveUrl: 'https://blueshell.onrender.com',
+    liveLinkLabel: 'View live project',
+  },
+  {
+    name: 'Saritha Tourism Management',
+    description: 'A tourism management website for flight, hotel, holiday package and travel guide bookings.',
+    image: sarithaTourism,
+    imageAlt: 'Explore the World with Saritha Tourism Management travel homepage',
+    tags: ['Tourism', 'Bookings', 'Live project'],
+    liveUrl: 'https://saritha-tourism.onrender.com',
+    liveLinkLabel: 'View live project',
+  },
+  {
     name: '7Hills Digital Wall Painting Machine',
     description: 'A digital wall painting machine project for 7Hills. Explore the live project.',
     image: wallPaintingMachine,
@@ -47,14 +66,14 @@ const projects = [
     liveLinkLabel: 'View live project',
   },
   {
-    name: 'Product Store',
-    description: 'A live product store web app. Visit the deployed site to explore the experience.',
-    image: productStore,
-    imageAlt: 'Product Store shopping destination banner featuring electronics, fashion and a shopping cart',
+    name: 'Hospital Appointment Booking',
+    description: 'Front-end app for booking appointments online, with form handling and validation of appointment details.',
+    image: hospitalAppointment,
+    imageAlt: 'Hospital appointment booking banner showing a doctor, patient and online booking form',
     imageFit: 'contain',
-    tags: ['Live project'],
-    liveUrl: 'https://product-store-8et2.onrender.com/',
-    liveLinkLabel: 'View live store',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://healthcare-roan-rho.vercel.app/',
+    liveLinkLabel: 'View live project',
   },
   {
     name: 'Car Showroom Management',
@@ -66,30 +85,14 @@ const projects = [
     liveLinkLabel: 'Visit showroom',
   },
   {
-    name: 'Blueshell E-Commerce',
-    description: 'Full stack MERN store with a Tailwind CSS interface, RESTful APIs and JWT authentication and authorization.',
-    image: blueshellEcommerce,
-    imageAlt: 'BlueShell online shopping showcase with laptop and shopping cart',
-    tags: ['React', 'Node', 'MongoDB', 'JWT'],
-    liveUrl: 'https://blueshell.onrender.com',
-    liveLinkLabel: 'View live project',
-  },
-  {
-    name: 'Hospital Appointment Booking',
-    description: 'Front-end app for booking appointments online, with form handling and validation of appointment details.',
-    image: hospitalAppointment,
-    imageAlt: 'Hospital appointment booking banner showing a doctor, patient and online booking form',
+    name: 'Product Store',
+    description: 'A live product store web app. Visit the deployed site to explore the experience.',
+    image: productStore,
+    imageAlt: 'Product Store shopping destination banner featuring electronics, fashion and a shopping cart',
     imageFit: 'contain',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    name: 'Saritha Tourism Management',
-    description: 'A tourism management website for flight, hotel, holiday package and travel guide bookings.',
-    image: sarithaTourism,
-    imageAlt: 'Explore the World with Saritha Tourism Management travel homepage',
-    tags: ['Tourism', 'Bookings', 'Live project'],
-    liveUrl: 'https://saritha-tourism.onrender.com',
-    liveLinkLabel: 'View live project',
+    tags: ['Live project'],
+    liveUrl: 'https://product-store-8et2.onrender.com/',
+    liveLinkLabel: 'View live store',
   },
   {
     name: 'Lung Disease Prediction',
@@ -370,8 +373,8 @@ function App() {
             <p>I’m a final-year B.Tech Information Technology student with internship experience building MERN stack applications. I write responsive interfaces, RESTful APIs and database-driven features with JWT authentication, and I’ve also worked in Python and in UI/UX design with Figma.</p>
           </div>
           <div className="nums">
-            <div className="num"><b>3</b><span>Internships</span></div>
-            <div className="num"><b>4</b><span>Projects</span></div>
+            <div className="num"><b>4</b><span>Internships</span></div>
+            <div className="num"><b>7+</b><span>Projects</span></div>
             <div className="num"><b>8.0</b><span>CGPA</span></div>
           </div>
         </div>
