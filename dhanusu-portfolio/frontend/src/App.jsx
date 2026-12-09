@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import portrait from '../assets/portrait.jpg';
 import resume from '../assets/Dhanusu_E_Resume.pdf';
-import wallPaintingMachine from '../assets/7hills-wall-painting-machine.png';
+import wallPaintingMachine from '../assets/7hills-digital-wall-art-showcase.png';
+import productStore from '../assets/product-store-shopping-destination.png';
+import hospitalAppointment from '../assets/hospital-appointment-booking.png';
 import sarithaTourism from '../assets/saritha-tourism.png';
 import blueshellEcommerce from '../assets/blueshell-ecommerce.png';
 import carShowroom from '../assets/car-showroom.png';
@@ -39,6 +41,7 @@ const projects = [
     description: 'A digital wall painting machine project for 7Hills. Explore the live project.',
     image: wallPaintingMachine,
     imageAlt: '7Hills digital wall painting machine painting a peacock mural',
+    imageFit: 'contain',
     tags: ['7Hills', 'Live project'],
     liveUrl: 'https://digital-wall-painting-machine.onrender.com',
     liveLinkLabel: 'View live project',
@@ -46,8 +49,9 @@ const projects = [
   {
     name: 'Product Store',
     description: 'A live product store web app. Visit the deployed site to explore the experience.',
-    image: 'photo-1523275335684-37898b6baf30',
-    imageAlt: 'Minimalist wristwatch photographed as a premium product',
+    image: productStore,
+    imageAlt: 'Product Store shopping destination banner featuring electronics, fashion and a shopping cart',
+    imageFit: 'contain',
     tags: ['Live project'],
     liveUrl: 'https://product-store-8et2.onrender.com/',
     liveLinkLabel: 'View live store',
@@ -73,8 +77,9 @@ const projects = [
   {
     name: 'Hospital Appointment Booking',
     description: 'Front-end app for booking appointments online, with form handling and validation of appointment details.',
-    image: 'photo-1576091160399-112ba8d25d1d',
-    imageAlt: 'Healthcare professional reviewing a digital medical record',
+    image: hospitalAppointment,
+    imageAlt: 'Hospital appointment booking banner showing a doctor, patient and online booking form',
+    imageFit: 'contain',
     tags: ['HTML', 'CSS', 'JavaScript'],
   },
   {
@@ -412,9 +417,9 @@ function App() {
       <section className="sec" id="projects">
         <h2>My creative <span>projects</span></h2>
         <div className="projects">
-          {projects.map(({ name, description, image, imageAlt, tags, liveUrl, liveLinkLabel }) => (
+          {projects.map(({ name, description, image, imageAlt, imageFit, tags, liveUrl, liveLinkLabel }) => (
             <article className="card proj" key={name}>
-              <div className="thumb">
+              <div className={`thumb${imageFit ? ` ${imageFit}` : ''}`}>
                 <img
                   src={image.startsWith('photo-')
                     ? `https://images.unsplash.com/${image}?auto=format&fit=crop&w=960&q=80`
